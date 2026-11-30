@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'self';">
+  <title>TriConnect</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="titlebar">
+    <div class="brand">
+      <div class="brand-mark"><span></span><span></span><span></span></div>
+      <span>TriConnect</span><span class="edition">PREVIEW</span>
+    </div>
+    <div class="window-controls">
+      <button aria-label="Minimize" id="minimize">—</button>
+      <button aria-label="Maximize" id="maximize">□</button>
+      <button aria-label="Close" class="close" id="close">×</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Social apps">
+      <div class="nav-group">
+        <button class="nav-button active" data-app="instagram" title="Instagram" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="18" cy="6" r="1"/></svg>
+        </button>
+        <button class="nav-button" data-app="whatsapp" title="WhatsApp" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M20.1 11.8a8.1 8.1 0 0 1-12 7.1L4 20l1.1-4A8.1 8.1 0 1 1 20.1 11.8Z"/><path d="M9 8.5c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4 0 .7.6 1 1.4 1.7 2.4 2.2.3.2.5.1.7-.1l.7-.8c.2-.2.4-.3.7-.2l1.6.8c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-2 .6-1.1-.1-2.4-.7-3.7-1.8-1.5-1.3-2.5-2.9-2.8-4-.3-1 .1-1.8.8-2.2Z"/></svg>
+        </button>
+        <button class="nav-button" data-app="telegram" title="Telegram" aria-label="Telegram">
+          <svg viewBox="0 0 24 24"><path d="m21 4-3.2 16c-.2 1.1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8 8.8-8c.4-.4-.1-.6-.6-.2L5.8 14.1 1.2 12.7c-1-.3-1-1 .2-1.5L19.3 4c.8-.3 1.5.2 1.7 0Z"/></svg>
+        </button>
+      </div>
+      <div class="sidebar-bottom">
+        <button class="nav-button utility" id="settings-button" title="Appearance settings" aria-label="Appearance settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8.1l-.2.1h-3.4l-.1-.2a1.7 1.7 0 0 0-1.5-1l-.2.1-2.9-1.7.1-.2a1.7 1.7 0 0 0-.1-1.8l-.1-.2v-3.4l.2-.1a1.7 1.7 0 0 0 1-1.5l-.1-.2 1.7-2.9.2.1a1.7 1.7 0 0 0 1.8-.1l.2-.1h3.4l.1.2a1.7 1.7 0 0 0 1.5 1l.2-.1 2.9 1.7-.1.2a1.7 1.7 0 0 0 .1 1.8l.1.2v3.4Z"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <div class="content-heading">
+        <div><h1 id="page-title">Instagram</h1><p id="page-subtitle">Photos, reels and messages</p></div>
+        <div class="status-pill"><span class="status-dot"></span> Private session</div>
+      </div>
+      <section class="web-container">
+        <div class="loading" id="loading"><div class="spinner"></div><strong>Opening <span id="loading-name">Instagram</span></strong><span>Connecting to the official website…</span></div>
+        <webview id="instagram" class="service-view visible" src="https://www.instagram.com/" partition="persist:instagram" allowpopups></webview>
+        <webview id="whatsapp" class="service-view" src="https://web.whatsapp.com/" partition="persist:whatsapp" useragent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36" allowpopups></webview>
+        <webview id="telegram" class="service-view" src="https://web.telegram.org/k/" partition="persist:telegram" allowpopups></webview>
+      </section>
+      <footer class="footer"><span>TriConnect Preview</span><span>Services are provided by their respective owners</span></footer>
+    </main>
+  </div>
+
+  <div class="settings-backdrop" id="settings-backdrop"></div>
+  <section class="settings-panel" id="settings-panel" aria-label="Settings">
+    <div class="settings-header"><div><h2>Appearance</h2><p>Choose how TriConnect looks</p></div><button id="settings-close" aria-label="Close settings">×</button></div>
+    <div class="theme-control">
+      <div class="theme-label-row"><span>Theme</span><strong id="theme-current">System default</strong></div>
+      <div class="theme-slider" id="theme-slider" role="slider" tabindex="0" aria-label="Theme selection" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="System default">
+        <div class="theme-track"></div>
+        <div class="theme-thumb" id="theme-thumb"><span></span></div>
+      </div>
+      <div class="theme-labels"><span>Dark</span><span>System</span><span>Light</span></div>
+      <p class="theme-help">Move the switch left, centre or right to choose a theme.</p>
+    </div>
+  </section>
+</div>
+<script src="renderer.js"></script>
+</body>
+</html>
